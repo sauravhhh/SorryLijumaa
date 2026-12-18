@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>For Lijumaa, I’m Sorry</title><meta name="description" content="A sorry letter for Lijumaa."><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet"><style>
+*{box-sizing:border-box}body{margin:0;font-family:Nunito,system-ui,sans-serif;background:linear-gradient(180deg,#fff5f7,#ffe9ef 55%,#fff8f2);color:#5b3542;min-height:100dvh;overflow-x:hidden}
+.petals{position:fixed;inset:0;pointer-events:none;overflow:hidden}.petals i{position:absolute;top:-30px;width:14px;height:14px;background:#f9a8c0;border-radius:80% 0 80% 0;opacity:.55;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110dvh) rotate(340deg)}}
+main{max-width:560px;margin:auto;padding:42px 20px 60px;text-align:center;position:relative}
+h1{font-family:"Dancing Script",cursive;font-size:52px;margin:0;color:#c2436e}.sub{color:#9a6476;margin:6px 0 34px}
+.env-wrap{height:300px;display:grid;place-items:center;perspective:900px}
+.env{position:relative;width:min(88vw,380px);height:240px;cursor:pointer;transition:transform .6s}
+.env.open{transform:translateY(46px)}
+.body{position:absolute;inset:0;background:linear-gradient(145deg,#fff,#ffe3ec);border-radius:14px;box-shadow:0 24px 50px #d66a8c33;border:1px solid #f6c3d2;overflow:hidden;z-index:2}
+.body:before,.body:after{content:"";position:absolute;inset:0;background:linear-gradient(32deg,transparent 49.6%,#f2b8ca 50%,transparent 50.4%),linear-gradient(-32deg,transparent 49.6%,#f2b8ca 50%,transparent 50.4%)}
+.flap{position:absolute;left:0;right:0;top:0;height:128px;background:linear-gradient(180deg,#f78fb0,#f4a9c0);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .8s ease;z-index:4;border-radius:14px 14px 0 0}
+.env.open .flap{transform:rotateX(180deg);z-index:1}
+.card{position:absolute;left:16px;right:16px;top:18px;height:205px;background:#fffdf8;border-radius:10px;box-shadow:0 8px 24px #0002;display:grid;place-items:center;font-family:"Dancing Script",cursive;font-size:34px;color:#c2436e;transition:transform 1s ease .35s;z-index:1;padding:20px}
+.env.open .card{transform:translateY(-118px);z-index:3;transition:transform 1s ease .35s,z-index 0s .7s}
+.seal{position:absolute;left:50%;top:104px;transform:translateX(-50%);width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e85d87,#b92c57);color:#fff;display:grid;place-items:center;font-size:26px;z-index:5;box-shadow:0 8px 18px #b92c574d;transition:.4s}
+.env.open .seal{opacity:0;transform:translateX(-50%) scale(.5)}
+.tap{font-weight:700;color:#c2436e;animation:pulse 1.6s infinite}@keyframes pulse{50%{opacity:.45}}
+.letter{display:none;text-align:left;background:#fffdf8;border:1px solid #f3d5dd;border-radius:18px;padding:34px 28px;box-shadow:0 20px 45px #d66a8c26;line-height:1.85;font-size:17px}
+.letter.show{display:block;animation:up .9s ease both}@keyframes up{from{opacity:0;transform:translateY(28px)}}
+.letter h2{font-family:"Dancing Script",cursive;font-size:42px;color:#c2436e;margin:0 0 8px}
+.sign{font-family:"Dancing Script",cursive;font-size:34px;color:#c2436e;text-align:right;margin-top:22px}
+.heart{color:#e85d87}
+footer{margin-top:26px;color:#a87a88;font-size:13px}
+@media(max-width:420px){h1{font-size:44px}.env{height:220px}.card{height:188px}}
+</style></head><body><div class="petals" id="p"></div><main>
+<h1>For Lijumaa</h1><p class="sub">There is something I need to say…</p>
+<div class="env-wrap"><div class="env" id="env" role="button" aria-label="Open the letter" tabindex="0">
+<div class="card">I’m sorry, Lijumaa <span class="heart">♥</span></div><div class="body"></div><div class="flap"></div><div class="seal">♥</div>
+</div></div><p class="tap" id="tap">Tap the envelope to open</p>
+<section class="letter" id="letter"><h2>Dear Lijumaa,</h2>
+<p>I am truly sorry.</p>
+<p>Yesterday, I made a mistake. I acted like a desperate person, and I know that may have hurt you or made you uncomfortable. That was never what I wanted. You matter to me, and seeing you upset because of me does not feel right at all.</p>
+<p>It was my mistake, only mine. I am not writing this to make excuses or to justify myself, only to tell you honestly that I regret how I acted, and I will be more careful, more patient, and more understanding.</p>
+<p>Take your time. Forgive me only when it feels right to you. I am not expecting anything, I just wanted you to know I genuinely care, I am sorry from my heart, and your smile means more to me than my ego.</p>
+<p>I hope we can talk again, smile again, and leave this heaviness behind.</p>
+<div class="sign">With all my heart,<br>Saurabh</div></section>
+<footer>Made with a sincere heart ♥</footer></main>
+<script>
+const p=document.getElementById('p');for(let i=0;i<26;i++){const e=document.createElement('i');e.style.left=Math.random()*100+'%';e.style.animationDuration=7+Math.random()*8+'s';e.style.animationDelay=-Math.random()*10+'s';e.style.transform='scale('+(0.6+Math.random())+')';p.appendChild(e)}
+const env=document.getElementById('env'),letter=document.getElementById('letter'),tap=document.getElementById('tap');let opened=false;
+function open(){if(opened)return;opened=true;env.classList.add('open');tap.textContent='For you ♥';setTimeout(()=>{letter.classList.add('show');letter.scrollIntoView({behavior:'smooth',block:'start'})},1150)}
+env.addEventListener('click',open);env.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')open()});
+</script></body></html>
